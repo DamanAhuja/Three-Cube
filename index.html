@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Spinning cube</title>
+<style>html,body{margin:0;height:100%;background:#0b0b10;overflow:hidden}</style></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const r = new THREE.WebGLRenderer({antialias:true}); r.setPixelRatio(window.devicePixelRatio); r.setSize(innerWidth, innerHeight); document.body.appendChild(r.domElement);
+const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, .1, 100); c.position.set(2,2,3);
+new OrbitControls(c, r.domElement);
+const m = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshNormalMaterial()); s.add(m);
+document.title = 'dpr ' + window.devicePixelRatio;
+r.setAnimationLoop(t => { m.rotation.y = t/1000; r.render(s, c); });
+</script></body></html>
